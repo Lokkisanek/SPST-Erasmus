@@ -133,7 +133,8 @@ tedy obarví nadpis první úrovně. Styly lze zapsat přímo ke značce, do č�
 #pagebreak()
 Dnes se používá CSS3. Přidává nástroje pro rozložení stránky. Flexbox řadí prvky do řádku nebo sloupce a přizpůsobuje mezery mezi nimi. Grid skládá stránku do mřížky sloupců a řádků. @CSS-prirucka3 Media queries mění vzhled podle šířky okna, takže stejná stránka funguje na monitoru i na telefonu. @CSS-prirucka4
 
-=1.1.3 JavaScript
+= 1.1.3 JavaScript
 
-JavaScript je programovací jazyk, který webové stránce přidává chování. HTML určuje obsah a CSS vzhled. JavaScript reaguje na akce uživatele, kontroluje údaje ve formuláři a mění část stránky bez jejího nového načtení. Program se spouští v prohlížeči. 
+JavaScript je programovací jazyk, který webové stránce přidává chování. Reaguje na akce uživatele, kontroluje údaje ve formuláři a mění část stránky bez jejího nového načtení. Program se spouští v prohlížeči. 
 Kód tvoří příkazy. Proměnná uchovává hodnotu, funkce sdružuje několik kroků a podmínka vybírá, co se má provést. Ukázka po kliknutí na tlačítko přečte text z políčka a vypíše ho do konzole prohlížeče.
+
