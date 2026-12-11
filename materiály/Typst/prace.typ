@@ -82,10 +82,10 @@ a napojení veřejného obsahu na databázi.
 = 1	Teoretická část
 V teoretické části se soustředím na pojmy a technologie, na kterých je aplikace pro správu stáží Erasmus+ na SPŠT postavena. Zabývám se architekturou webové aplikace, relační databází, autentizací a autorizací uživatelů, ochranou osobních údajů a použitými vývojovými nástroji. Cílem kapitoly je zdůvodnit volbu řešení ještě před popisem konkrétní implementace v praktické části. 
 
-= 1.1 Použité technologie
+== 1.1 Použité technologie
 Podkapitola popisuje prostředky, kterými se tvoří obsah stránek, jejich vzhled, serverová logika a ukládání dat. Základ aplikace tvoří jazyky HTML, CSS, JavaScript a PHP. Protože jde o systém s přihlášením a více rolemi, je PHP rozšířeno o framework Laravel a pro ukládání dat je využita relační databáze MySQL.
 
-= 1.1.1 HTML
+=== 1.1.1 HTML
 HTML (HyperText Markup Language) je značkovací jazyk, který popisuje obsah
 webové stránky. Pomocí značek se vyznačují nadpisy, odstavce, odkazy, obrázky
 a formuláře. Prohlížeč podle nich sestaví stránku, kterou uživatel vidí. Avšak samotné
@@ -111,8 +111,7 @@ Pro média slouží `<audio>` a `<video>`, takže zvuk a video jdou vložit bez 
 prohlížeče. Formuláře mají nové typy rolí, například e-mail, datum nebo číslo, a umí
 označit povinou položku. @html-audio-video
 
-= 1.1.2 CSS
-
+=== 1.1.2 CSS
 CSS (Cascading Style Sheets) je jazyk, který určuje vzhled webové stránky. Popisuje barvy, písmo, velikosti, mezery a rozmístění prvků. Prohlížeč podle těchto pravidel naformátuje obsah, který je vyznačený v HTML. Samotné CSS obsah stránky nevytváří. Spolupracuje se značkami HTML a říká, jak se mají zobrazit. @CSS-prirucka
 #pagebreak()
 Pravidlo se skládá ze selektoru, vlastnosti a hodnoty. Selektor vybere prvek, například
@@ -133,8 +132,98 @@ tedy obarví nadpis první úrovně. Styly lze zapsat přímo ke značce, do č�
 #pagebreak()
 Dnes se používá CSS3. Přidává nástroje pro rozložení stránky. Flexbox řadí prvky do řádku nebo sloupce a přizpůsobuje mezery mezi nimi. Grid skládá stránku do mřížky sloupců a řádků. @CSS-prirucka3 Media queries mění vzhled podle šířky okna, takže stejná stránka funguje na monitoru i na telefonu. @CSS-prirucka4
 
-= 1.1.3 JavaScript
+=== 1.1.3 JavaScript
+JavaScript je programovací jazyk, který webové stránce přidává chování. Reaguje na akce uživatele, kontroluje údaje ve formuláři a mění část stránky bez jejího nového načtení. Program se spouští v prohlížeči. @JS-prirucka
 
-JavaScript je programovací jazyk, který webové stránce přidává chování. Reaguje na akce uživatele, kontroluje údaje ve formuláři a mění část stránky bez jejího nového načtení. Program se spouští v prohlížeči. 
-Kód tvoří příkazy. Proměnná uchovává hodnotu, funkce sdružuje několik kroků a podmínka vybírá, co se má provést. Ukázka po kliknutí na tlačítko přečte text z políčka a vypíše ho do konzole prohlížeče.
+#figure(
+  image("assets/javascript.png"),
+  caption: "Ukázka JavaScriptu vypsání hello world, vlastní zpracování",
+)
 
+Soubor má příponu `.js`. Do stránky se vkládá značkou `<script>`. Značka patří na konec části `<body>`, aby prohlížeč nejdřív sestavil HTML a skript už měl prvky, se kterými pracuje. Stejný soubor lze připojit k více stránkám. @JS-prirucka2
+
+#figure(
+  image("assets/napojeni-js.png"),
+  caption: "Napojení JavaScriptu na HTML, vlastní zpracování",
+)
+
+
+=== 1.1.4 PHP
+PHP (PHP: Hypertext Preprocessor) je programovací jazyk, který běží na serveru. Prohlížeč pošle požadavek, server skript spustí a zpět odešle hotové HTML. JavaScript pracuje až v prohlížeči. PHP stránku připraví dřív, než k uživateli dorazí, a proto může pracovat s přihlášením, formulářem a databází. @PHP-prirucka //netusim kdo je autor
+
+Soubor má příponu `.php`. Kód se píše mezi značky `<?php` a `?>`. Proměnná začíná znakem `$`. Příkaz `echo` vypíše text, který se stane součástí stránky. 
+
+#figure(
+  image("assets/php-ukazka2.png"),
+  caption: "Ukázka PHP kódu, vlastní zpracování",
+)
+
+Část stránky, která se opakuje, lze uložit do samostatného souboru. Příkaz `include` ho vloží na zvolené místo. Úprava v tomto souboru se pak projeví na každé stránce, která ho používá. @PHP-prirucka2
+
+#figure(
+  image("assets/include.png"),
+  caption: "Vložení společného souboru, vlastní zpracování",
+)
+
+=== 1.1.5 Laravel
+Laravel je framework nad PHP. Dodává projektu pevné rozdělení a hotová řešení pro adresy, šablony a práci s databází. Aplikace se skládá z modelu, šablony a controlleru. Model pracuje s uloženými údaji, šablona popisuje stránku a controller přijme požadavek a vybere, co se zobrazí. @Laravel-prirucka
+
+#figure(
+  image("assets/laravel-routa.png"),
+  caption: "Routa přihlášky v Laravelu, vlastní zpracování",
+)
+
+
+Adresa stránky se zapíše jako routa. Ta určí, který kód požadavek vyřídí. Otevření adresy `/prihlaska` Laravel předá controlleru a ten vrátí příslušnou stránku.
+
+
+=== 1.1.6 Blade
+
+Blade je šablonovací systém Laravelu. Soubor má příponu `.blade.php`. V šabloně zůstává HTML a do něj se vkládají příkazy, které server zpracuje dřív, než stránku odešle prohlížeči. Výsledek je obyčejné HTML. @Laravel-blade
+
+Hodnotu proměnné vypíše zápis `{{ $nadpis }}`. Laravel text před výpisem upraví tak, aby se ve stránce nezobrazil jako spustitelný kód. Šablona tedy popisuje vzhled stránky a controller jí předá konkrétní údaje. @Laravel-blade
+
+#figure(
+  image("assets/blade-vypis.png"),
+  caption: "Výpis hodnoty v šabloně Blade, vlastní zpracování",
+)
+
+Opakované části řídí direktivy. `@if` vybere větev podle podmínky. `@foreach` projde seznam a pro každou položku vypíše blok HTML. Společné záhlaví a patičku drží layout; stránka do něj vloží jen svůj obsah. @Laravel-blade
+
+
+#figure(
+  image("assets/blade-foreach.png"),
+  caption: "Cyklus v šabloně Blade, vlastní zpracování",
+)
+
+=== 1.1.7 MySQL
+
+== 1.2 Architektura webové aplikace
+
+=== 1.2.1 Vícevrstvá architektura
+=== 1.2.2 MVC
+== 1.3 Relační databáze
+=== 1.3.1 Principy relační databáze
+=== 1.3.2 Entity a vztahy
+=== 1.3.3 Referenční integrita
+=== 1.3.4 Migrace
+== 1.4 Autentizace a autorizace
+=== 1.4.1 Přihlášení / registrace
+=== 1.4.2 Role a oprávnění
+=== 1.4.3 Omezení přístupu  podle role
+== 1.5 Ochrana osobních údajů
+=== 1.5.1 GDPR ve školním prostředí
+=== 1.5.2 Práce se školními e-maily a dokumenty
+== 1.6 Bezpečnost webové aplikace
+=== 1.6.1 Bezpečné zpracování formulářů
+=== 1.6.2 Základní hrozby 
+=== 1.6.3 Ochrana proti nim
+== 1.7 Vývojové nástroje
+=== 1.7.1 Git
+=== 1.7.2 GitHub
+=== 1.7.3 Typst
+=== 1.7.4 Figma
+=== 1.7.5 Carbon
+=== 1.7.6 Visual studio Code
+=== 1.7.7 Draw.io
+=== 1.7.8 Trello
